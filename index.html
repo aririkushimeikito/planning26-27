@@ -33,6 +33,10 @@
     header {
       position: fixed; inset: 0 0 auto 0; z-index: 100;
       height: var(--header-h);
+      background: transparent;
+      transition: background .3s, box-shadow .3s;
+    }
+    header.scrolled {
       background: var(--green);
       box-shadow: 0 2px 12px rgba(0,0,0,.18);
     }
@@ -242,6 +246,12 @@
 
   <script>
     // Highlight the menu item for the section in view
+    // Transparent header at the top, solid green once the page is scrolled
+    const header = document.querySelector('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     const links = document.querySelectorAll('.menu a');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => {
