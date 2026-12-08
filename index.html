@@ -132,13 +132,27 @@
     .proposal-box li { padding: 8px 0 8px 28px; position: relative; border-top: 1px dashed #dbe3de; }
     .proposal-box li::before { content: "✓"; position: absolute; left: 4px; color: var(--green); font-weight: 700; }
 
+    /* Request */
+    #request { background: var(--white); }
+    .requests { list-style: none; display: grid; gap: 14px; max-width: 720px; }
+    .request {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--bg); border: 1px solid #e3e8e4; border-left: 6px solid var(--green);
+      border-radius: 14px; padding: 18px 22px;
+    }
+    .request .item { display: flex; align-items: center; gap: 14px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 1.05rem; }
+    .request .item span { font-size: 1.5rem; }
+    .price { font-family: "Poppins", sans-serif; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .price.pending { font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: #f3ece1; color: #8a6a2f; }
+
     footer { background: var(--green-dark); color: #cfe2d7; text-align: center; padding: 22px; font-size: .85rem; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 760px) {
       :root { --header-h: 112px; }
       .nav { flex-direction: column; justify-content: center; gap: 6px; }
-      .menu a { padding: 6px 11px; font-size: .85rem; }
+      .menu { flex-wrap: wrap; justify-content: center; gap: 0; }
+      .menu a { padding: 5px 7px; font-size: .76rem; }
       .proposal { grid-template-columns: 1fr; }
       .logos img { height: 80px; }
       .logos .g12 { height: 60px; }
@@ -158,6 +172,7 @@
         <li><a href="#members">Members</a></li>
         <li><a href="#evaluation">Evaluation</a></li>
         <li><a href="#proposal">Proposal</a></li>
+        <li><a href="#request">Request</a></li>
       </ul>
     </nav>
   </header>
@@ -236,6 +251,19 @@
             <p>An elevated room for technical components (mixers and multimedia equipment), designed for a <strong>3-person capacity</strong>.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- REQUEST -->
+    <section id="request">
+      <div class="wrap">
+        <span class="eyebrow">Equipment Needs</span>
+        <h2 class="title">Request</h2>
+        <ul class="requests">
+          <li class="request"><div class="item"><span>📷</span>Camera Stand (Tripod)</div><div class="price">₱4,000</div></li>
+          <li class="request"><div class="item"><span>🎥</span>Livestream Camera</div><div class="price pending">Pending</div></li>
+          <li class="request"><div class="item"><span>🔊</span>Movable Amplifier</div><div class="price">₱20,000</div></li>
+        </ul>
       </div>
     </section>
   </main>
