@@ -185,6 +185,9 @@
     .sub strong { color: var(--green-dark); display: block; margin-bottom: 4px; }
     .sub ul { margin: 6px 0 0 18px; color: var(--ink); }
     .sub li { margin: 4px 0; }
+    .sub-list { list-style: lower-alpha; padding-left: 38px; }
+    .sub-list li { padding-left: 4px; }
+    .sub-list li::marker { font-weight: 700; color: var(--green-dark); }
 
     footer { background: var(--green-dark); color: #cfe2d7; text-align: center; padding: 22px; font-size: .85rem; }
 
@@ -377,7 +380,12 @@
           </li>
           <li class="rec">
             <h3>Internal Setup</h3>
-            <p>The preacher's message sometimes contains spelling errors.</p>
+            <ol class="sub sub-list" type="a">
+              <li>The preacher's message sometimes contains spelling errors.</li>
+              <li>Always display the pointers. After a Bible verse is read, go back to the pointers.</li>
+              <li>Always add the supporting verse below the pointer's title.</li>
+              <li>Always show the message conclusion at the end of the message.</li>
+            </ol>
           </li>
         </ol>
       </div>
