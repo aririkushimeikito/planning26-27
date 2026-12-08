@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimedia Ministry — Annual Planning 2026–2027</title>
+  <link rel="icon" href="assets/church-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1c5739;
+      --green-dark: #123b26;
+      --green-soft: #e8f1ec;
+      --ink: #231f20;
+      --muted: #5b6460;
+      --bg: #f7f8f6;
+      --white: #ffffff;
+      --header-h: 68px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Poppins", sans-serif; line-height: 1.2; }
+
+    /* ---------- Static header ---------- */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: var(--header-h);
+      background: var(--green);
+      box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+    .nav {
+      max-width: 1100px; height: 100%; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .brand img { width: 42px; height: 42px; }
+    .brand span { font-family: "Poppins", sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .3px; }
+    .menu { list-style: none; display: flex; gap: 4px; }
+    .menu a {
+      display: block; padding: 8px 14px; border-radius: 999px;
+      color: #dfeee5; text-decoration: none; font-weight: 600; font-size: .92rem;
+      transition: background .2s, color .2s;
+    }
+    .menu a:hover, .menu a.active { background: #fff; color: var(--green); }
+
+    /* ---------- Sections ---------- */
+    section { min-height: 100vh; padding: calc(var(--header-h) + 48px) 20px 64px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--green); margin-bottom: 10px;
+    }
+    h2.title { font-size: clamp(2rem, 4.5vw, 2.8rem); color: var(--green); margin-bottom: 28px; }
+
+    /* Home */
+    #home {
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--green-dark), var(--green) 60%, #2b7a52);
+      color: #fff; text-align: center;
+    }
+    .logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 28px; }
+    .logos img { height: 110px; width: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+    .logos .g12 { height: 70px; background: #fff; border-radius: 12px; padding: 8px 12px; }
+    .church { font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 800; letter-spacing: .5px; }
+    .address { opacity: .85; font-size: .92rem; margin-top: 8px; }
+    .divider { width: 70px; height: 4px; background: #fff; border-radius: 2px; margin: 30px auto; opacity: .8; }
+    .meeting { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
+    .subtitle { font-size: 1.1rem; margin-top: 6px; opacity: .92; }
+    .ministry {
+      display: inline-block; margin-top: 32px; padding: 14px 28px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 14px;
+    }
+    .ministry strong { display: block; font-family: "Poppins", sans-serif; font-size: 1.3rem; }
+    .ministry small { opacity: .85; }
+
+    /* Members */
+    .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    .member {
+      background: var(--white); border-radius: 14px; padding: 22px 16px; text-align: center;
+      box-shadow: 0 2px 10px rgba(28,87,57,.08); border-top: 4px solid var(--green);
+    }
+    .avatar {
+      width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%;
+      background: var(--green-soft); color: var(--green);
+      display: grid; place-items: center; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.4rem;
+    }
+    .member h3 { font-size: 1.05rem; }
+    .tag {
+      display: inline-block; margin-top: 6px; font-size: .72rem; font-weight: 600;
+      padding: 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green);
+    }
+    .tag.paused { background: #f3ece1; color: #8a6a2f; }
+    .member.paused { opacity: .75; border-top-color: #c9b48d; }
+    .group-label { font-family: "Poppins", sans-serif; font-weight: 700; color: var(--muted); margin: 36px 0 14px; }
+
+    /* Evaluation */
+    #evaluation { background: var(--white); }
+    .eval { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .eval-card {
+      background: var(--bg); border-radius: 16px; padding: 26px 22px; position: relative;
+      border: 1px solid #e3e8e4;
+    }
+    .eval-card .num {
+      font-family: "Poppins", sans-serif; font-weight: 800; font-size: 2.2rem; color: var(--green); opacity: .25;
+      position: absolute; top: 12px; right: 18px;
+    }
+    .eval-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .eval-card h3 { font-size: 1.1rem; color: var(--green-dark); }
+
+    /* Proposal */
+    .proposal { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+    .proposal figure img { width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: block; }
+    .proposal figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; text-align: center; }
+    .proposal-box { background: var(--white); border-radius: 16px; padding: 30px; border-left: 6px solid var(--green); box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .proposal-box h3 { font-size: 1.5rem; color: var(--green); margin-bottom: 12px; }
+    .proposal-box ul { list-style: none; margin-top: 16px; }
+    .proposal-box li { padding: 8px 0 8px 28px; position: relative; border-top: 1px dashed #dbe3de; }
+    .proposal-box li::before { content: "✓"; position: absolute; left: 4px; color: var(--green); font-weight: 700; }
+
+    footer { background: var(--green-dark); color: #cfe2d7; text-align: center; padding: 22px; font-size: .85rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      :root { --header-h: 112px; }
+      .nav { flex-direction: column; justify-content: center; gap: 6px; }
+      .menu a { padding: 6px 11px; font-size: .85rem; }
+      .proposal { grid-template-columns: 1fr; }
+      .logos img { height: 80px; }
+      .logos .g12 { height: 54px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home">
+        <img src="assets/church-logo.png" alt="JCPRC logo">
+        <span>Multimedia Ministry</span>
+      </a>
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#members">Members</a></li>
+        <li><a href="#evaluation">Evaluation</a></li>
+        <li><a href="#proposal">Proposal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="wrap">
+        <div class="logos">
+          <img src="assets/church-logo.png" alt="Jesus Christ Perfect Redeemer Church logo">
+          <img class="g12" src="assets/g12-logo.png" alt="G12 logo">
+        </div>
+        <h1 class="church">JESUS CHRIST PERFECT REDEEMER CHURCH</h1>
+        <p class="address">Blk 10 Lot 26 St. Therese St. Ph 1 Dela Costa Homes V, Burgos, Rodriguez, Rizal<br>SEC Reg. No. CN-201217333</p>
+        <div class="divider"></div>
+        <h2 class="meeting">Annual Planning Meeting</h2>
+        <p class="subtitle">Evaluation for 2026 &amp; Proposals for 2027</p>
+        <div class="ministry">
+          <strong>Multimedia Ministry</strong>
+          <small>Prepared by: Sherwin Galindo</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section id="members">
+      <div class="wrap">
+        <span class="eyebrow">Our Team</span>
+        <h2 class="title">Multimedia Members</h2>
+
+        <div class="members">
+          <div class="member"><div class="avatar">S</div><h3>Sherwin</h3></div>
+          <div class="member"><div class="avatar">A</div><h3>Aaron</h3></div>
+          <div class="member"><div class="avatar">A</div><h3>Airah</h3></div>
+          <div class="member"><div class="avatar">M</div><h3>Maynard</h3></div>
+          <div class="member"><div class="avatar">I</div><h3>Iya</h3></div>
+          <div class="member"><div class="avatar">A</div><h3>Antonio</h3></div>
+          <div class="member"><div class="avatar">E</div><h3>Ever</h3></div>
+          <div class="member paused"><div class="avatar">S</div><h3>Sonny</h3><span class="tag paused">Paused</span></div>
+        </div>
+
+        <p class="group-label">Sound Tech</p>
+        <div class="members">
+          <div class="member"><div class="avatar">J</div><h3>Josh</h3><span class="tag">Sound Tech</span></div>
+          <div class="member"><div class="avatar">R</div><h3>Rafael</h3><span class="tag">Sound Tech</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALUATION -->
+    <section id="evaluation">
+      <div class="wrap">
+        <span class="eyebrow">Looking Back</span>
+        <h2 class="title">Evaluation for 2026</h2>
+        <div class="eval">
+          <div class="eval-card"><span class="num">01</span><div class="icon">📡</div><h3>Consistent Sunday Celebration Live Streaming</h3></div>
+          <div class="eval-card"><span class="num">02</span><div class="icon">📸</div><h3>Events Documentation</h3></div>
+          <div class="eval-card"><span class="num">03</span><div class="icon">📌</div><h3>Bulletin Board (Pictures)</h3></div>
+          <div class="eval-card"><span class="num">04</span><div class="icon">🖥️</div><h3>Upgraded Computer (PC)</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSAL -->
+    <section id="proposal">
+      <div class="wrap">
+        <span class="eyebrow">Looking Ahead</span>
+        <h2 class="title">Proposals for 2027</h2>
+        <div class="proposal">
+          <figure>
+            <img src="assets/proposal-tech-room.jpg" alt="Example of an elevated glass-walled technical room above the main hall">
+            <figcaption>Reference: an elevated technical / control room</figcaption>
+          </figure>
+          <div class="proposal-box">
+            <h3>Elevated Technical Room</h3>
+            <p>An elevated room for technical components (mixers and multimedia equipment), designed for a <strong>3-person capacity</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Jesus Christ Perfect Redeemer Church · Multimedia Ministry
+  </footer>
+
+  <script>
+    // Highlight the menu item for the section in view
+    const links = document.querySelectorAll('.menu a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
