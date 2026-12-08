@@ -165,6 +165,27 @@
     .price { font-family: "Poppins", sans-serif; font-weight: 700; color: var(--green); white-space: nowrap; }
     .price.pending { font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: #f3ece1; color: #8a6a2f; }
 
+    /* Recommendations */
+    .recs { list-style: none; display: grid; gap: 18px; counter-reset: rec; }
+    .rec {
+      background: var(--white); border-radius: 16px; padding: 24px 26px 24px 84px; position: relative;
+      box-shadow: 0 2px 12px rgba(28,87,57,.08); border: 1px solid #e3e8e4;
+    }
+    .rec::before {
+      counter-increment: rec; content: counter(rec);
+      position: absolute; left: 24px; top: 22px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green); color: #fff; display: grid; place-items: center;
+      font-family: "Poppins", sans-serif; font-weight: 700;
+    }
+    .rec h3 { font-size: 1.15rem; color: var(--green-dark); margin-bottom: 6px; }
+    .rec p { color: var(--muted); }
+    .sub {
+      margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: var(--green-soft);
+    }
+    .sub strong { color: var(--green-dark); display: block; margin-bottom: 4px; }
+    .sub ul { margin: 6px 0 0 18px; color: var(--ink); }
+    .sub li { margin: 4px 0; }
+
     footer { background: var(--green-dark); color: #cfe2d7; text-align: center; padding: 22px; font-size: .85rem; }
 
     /* ---------- Responsive ---------- */
@@ -173,8 +194,8 @@
       .eval { grid-template-columns: repeat(2, 1fr); }
       .proposal { gap: 24px; }
     }
-    /* Phones */
-    @media (max-width: 760px) {
+    /* Collapse menu into a hamburger */
+    @media (max-width: 1000px) {
       :root { --header-h: 60px; }
       .brand img { width: 36px; height: 36px; }
       .menu-toggle { display: block; }
@@ -187,6 +208,9 @@
       header.open { background: var(--green); }
       header.open .menu { display: flex; }
       .menu a { padding: 12px 16px; border-radius: 10px; font-size: 1rem; }
+    }
+    /* Phones */
+    @media (max-width: 760px) {
       section { padding: calc(var(--header-h) + 28px) 16px 56px; }
       h2.title { margin-bottom: 20px; }
       .proposal { grid-template-columns: 1fr; }
@@ -200,6 +224,8 @@
       .avatar { width: 48px; height: 48px; font-size: 1.15rem; margin-bottom: 8px; }
       .request { padding: 14px 16px; }
       .request .item { font-size: .95rem; gap: 10px; }
+      .rec { padding: 20px 18px 20px 68px; }
+      .rec::before { left: 16px; top: 18px; width: 36px; height: 36px; }
     }
     @media (max-width: 480px) {
       .eval { grid-template-columns: 1fr; }
@@ -228,6 +254,7 @@
         <li><a href="#evaluation">Evaluation</a></li>
         <li><a href="#proposal">Proposal</a></li>
         <li><a href="#request">Request</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
       </ul>
     </nav>
   </header>
@@ -319,6 +346,34 @@
           <li class="request"><div class="item"><span>🎥</span>Livestream Camera</div><div class="price pending">Pending</div></li>
           <li class="request"><div class="item"><span>🔊</span>Movable Amplifier</div><div class="price">₱20,000</div></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section id="recommendations">
+      <div class="wrap">
+        <span class="eyebrow">Moving Forward</span>
+        <h2 class="title">Recommendations</h2>
+        <ol class="recs">
+          <li class="rec">
+            <h3>Technical Issues to Fix</h3>
+            <div class="sub">
+              <strong>a. Sound System (Live Streaming)</strong>
+              <ul>
+                <li>The audio level drops during the preacher's message.</li>
+                <li>The drums are louder than the other instruments.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rec">
+            <h3>Social Media Management</h3>
+            <p>Increase engagement through more regular posts, event coverage, and promotional content.</p>
+          </li>
+          <li class="rec">
+            <h3>Internal Setup</h3>
+            <p>The preacher's message sometimes contains spelling errors.</p>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
